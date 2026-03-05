@@ -7,3 +7,8 @@
   <strong>Email:</strong>
   <%= @user.email %>
 </p>
+
+<% if @user.profile_image.attached? %>
+  <p>Profile Image:</p>
+  <%= image_tag @user.profile_image %>
+<% end %>

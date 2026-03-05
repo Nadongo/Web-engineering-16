@@ -8,9 +8,12 @@ class UsersController < ApplicationController
 
   def create
     @user = User.new(user_params)
+
     if @user.save
-      log_in(@user)
-      redirect_to user_path(@user.id), notice: 'アカウントを登録しました。'
+      # Trigger the email to send right now
+      UserMailer.registration_mail(@user).deliver_later
+      
+      redirect_to @user, notice: 'User was successfully created.'
     else
       render :new
     end
@@ -23,7 +26,7 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation)
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :profile_image)
   end
 
   def correct_user
